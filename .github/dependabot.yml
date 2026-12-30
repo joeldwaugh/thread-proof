@@ -36,15 +36,3 @@ updates:
         patterns:
           - "*"
     open-pull-requests-limit: 5
-
-  - package-ecosystem: docker
-    directory: /proofing-testbed/bootstrap
-    schedule:
-      interval: weekly
-    cooldown:
-      default-days: 7
-    groups:
-      bootstrap-images:
-        patterns:
-          - "*"
-    open-pull-requests-limit: 5
