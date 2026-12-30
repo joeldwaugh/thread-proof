@@ -61,7 +61,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up testbed
-        uses: ./.github/actions/setup-testbed
+        uses: $/.github/actions/setup-testbed
         with:
           python-version: ${{ env.PYTHON_VERSION }}
           opa-version: ${{ env.OPA_VERSION }}
@@ -92,7 +92,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up testbed
-        uses: ./.github/actions/setup-testbed
+        uses: $/.github/actions/setup-testbed
         with:
           python-version: ${{ env.PYTHON_VERSION }}
           opa-version: ${{ env.OPA_VERSION }}
@@ -156,7 +156,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up testbed
-        uses: ./.github/actions/setup-testbed
+        uses: $/.github/actions/setup-testbed
         with:
           python-version: ${{ env.PYTHON_VERSION }}
           opa-version: ${{ env.OPA_VERSION }}
@@ -187,7 +187,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up testbed
-        uses: ./.github/actions/setup-testbed
+        uses: $/.github/actions/setup-testbed
         with:
           python-version: ${{ env.PYTHON_VERSION }}
           opa-version: ${{ env.OPA_VERSION }}
@@ -218,7 +218,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up testbed
-        uses: ./.github/actions/setup-testbed
+        uses: $/.github/actions/setup-testbed
         with:
           python-version: ${{ env.PYTHON_VERSION }}
           opa-version: ${{ env.OPA_VERSION }}
@@ -249,7 +249,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up testbed
-        uses: ./.github/actions/setup-testbed
+        uses: $/.github/actions/setup-testbed
         with:
           python-version: ${{ env.PYTHON_VERSION }}
           opa-version: ${{ env.OPA_VERSION }}
@@ -278,7 +278,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up testbed
-        uses: ./.github/actions/setup-testbed
+        uses: $/.github/actions/setup-testbed
         with:
           python-version: ${{ env.PYTHON_VERSION }}
           opa-version: ${{ env.OPA_VERSION }}
@@ -307,7 +307,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up testbed
-        uses: ./.github/actions/setup-testbed
+        uses: $/.github/actions/setup-testbed
         with:
           python-version: ${{ env.PYTHON_VERSION }}
           opa-version: ${{ env.OPA_VERSION }}
@@ -344,7 +344,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up testbed
-        uses: ./.github/actions/setup-testbed
+        uses: $/.github/actions/setup-testbed
         with:
           python-version: ${{ env.PYTHON_VERSION }}
           opa-version: ${{ env.OPA_VERSION }}
