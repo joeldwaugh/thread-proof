@@ -7,12 +7,11 @@ import sys
 from pathlib import Path
 
 SRC = Path(__file__).resolve().parents[1] / "src"
-WARD_SRC = Path(__file__).resolve().parents[2] / "thread-ward" / "src"
 
 
 def _env():
     env = os.environ.copy()
-    env["PYTHONPATH"] = str(SRC) + os.pathsep + str(WARD_SRC) + (os.pathsep + env["PYTHONPATH"] if env.get("PYTHONPATH") else "")
+    env["PYTHONPATH"] = str(SRC) + (os.pathsep + env["PYTHONPATH"] if env.get("PYTHONPATH") else "")
     env["PYTHONDONTWRITEBYTECODE"] = "1"
     return env
 

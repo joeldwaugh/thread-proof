@@ -598,9 +598,9 @@ def _ward_thread_files() -> tuple[Path, Path]:
             return init_py, thread_py
     except ImportError:
         pass
-    repo = Path(__file__).resolve().parents[4]
-    pkg = repo / "thread-ward" / "src" / "thread_ward"
-    return pkg / "__init__.py", pkg / "thread.py"
+    raise FileNotFoundError(
+        "thread_ward.thread is required for skill detonation; install the pinned thread-ward package"
+    )
 
 
 def _stage_ward_thread(out_dir: Path) -> Path:

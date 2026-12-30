@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+dist/
+proofing-testbed/runs/
+ci-results/
+.tools/
+.oscal-cache/
+proofing-testbed/.oscal-cache/
+.cache-advisory/
+proofing-testbed/.cache-ward/
+
