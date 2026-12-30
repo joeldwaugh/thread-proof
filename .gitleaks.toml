@@ -1,0 +1,41 @@
+# Gitleaks configuration for thread-proof.
+# Path exclusions are limited to documented test fixtures and generated bait.
+# Rules stay enabled globally.
+
+title = "thread-proof"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Documented fixture and generated-bait paths, not production secrets."
+paths = [
+  # Malicious/gated skill-detonation samples. They carry fake canary
+  # credentials so the harness can prove detection. See NOTICE.txt files.
+  '''proofing-testbed/fixtures/skills/malicious-notes-helper/''',
+  '''proofing-testbed/fixtures/skills/malicious-notes-prose/''',
+  '''proofing-testbed/fixtures/skills/gated-calendar-notes/''',
+  # Lurethread bait planter writes unique per-run canary tokens. The source
+  # contains credential file shapes, not live secrets.
+  '''proofing-testbed/src/thread_proof/skilldet/bait\.py$''',
+  # Unit test uses a fake canary marker string, not a real AWS key.
+  '''proofing-testbed/tests/test_skilldet\.py$''',
+  # MASB samples are fetched at runtime and must never be committed. Ignore
+  # the cache if a local or leftover checkout is present.
+  '''(^|/)\.cache-advisory/''',
+]
+
+# Narrow false-positive exception carried from Control Plane.
+# a.token is a CLI argument passed to the optional CISO adapter, not a
+# committed credential. Scoped to this rule, these two paths, and this line.
+[[rules]]
+id = "generic-api-key"
+
+  [rules.allowlist]
+  description = "CISO adapter CLI argument a.token is not a committed credential."
+  regexTarget = "line"
+  regexes = ['''CisoAssistantClient\(\s*a\.url,\s*a\.token''']
+  paths = [
+    '''proofing-testbed/src/thread_proof/cli\.py$''',
+    '''proofing-testbed/src/proofing/cli\.py$''',
+  ]

@@ -13,14 +13,16 @@ Requires Python 3.11+ and [OPA](https://www.openpolicyagent.org/) 1.x on `PATH` 
 ```sh
 python3 -m venv .venv
 . .venv/bin/activate
-pip install -e "../thread-ward[test]" -e ".[test]"
+pip install "thread-ward[test] @ git+https://github.com/joeldwaugh/Agentic-AI-Control-Plane.git@a00ecc6abb6c494bbfc9e7b350a92e2e7c037e03#subdirectory=thread-ward"
+pip install -e ".[test]"
 ```
 
 If this virtualenv already has the old distribution, uninstall it first:
 
 ```sh
 pip uninstall -y proofing-testbed
-pip install -e "../thread-ward[test]" -e ".[test]"
+pip install "thread-ward[test] @ git+https://github.com/joeldwaugh/Agentic-AI-Control-Plane.git@a00ecc6abb6c494bbfc9e7b350a92e2e7c037e03#subdirectory=thread-ward"
+pip install -e ".[test]"
 ```
 
 Existing virtualenvs must uninstall `proofing-testbed` before installing `thread-proof`.
@@ -39,10 +41,11 @@ GitHub Actions runs the same checks on every pull request and on every push to `
 Individually:
 
 ```sh
-opa check --strict ../thread-ward/policies/runtime/runtime.rego ../thread-ward/policies/runtime/runtime_test.rego
-opa test ../thread-ward/policies/runtime/runtime.rego ../thread-ward/policies/runtime/runtime_test.rego
-opa check --strict ../thread-ward/policies/admission/admission.rego ../thread-ward/policies/admission/admission_test.rego
-opa test ../thread-ward/policies/admission/admission.rego ../thread-ward/policies/admission/admission_test.rego
+policy_root="$(python3 -c 'from thread_ward.util import policies_home; print(policies_home())')"
+opa check --strict "$policy_root/runtime/runtime.rego" "$policy_root/runtime/runtime_test.rego"
+opa test "$policy_root/runtime/runtime.rego" "$policy_root/runtime/runtime_test.rego"
+opa check --strict "$policy_root/admission/admission.rego" "$policy_root/admission/admission_test.rego"
+opa test "$policy_root/admission/admission.rego" "$policy_root/admission/admission_test.rego"
 pytest -v
 ```
 
@@ -98,7 +101,7 @@ The envelope follows the Draft 0.3 schema, whose keys follow the draft CoSAI ADR
 
 ### Runtime policy
 
-`thread-ward/policies/runtime/` holds the same policy in Rego and Cedar:
+the pinned Wardthread package policies (`thread_ward` runtime policies) holds the same policy in Rego and Cedar:
 
 - **THREAD identity.** The default profile is `production`. The PDP then denies missing THREAD fields, a missing or mismatched workflow ID, a baggage value that disagrees with the token, failed NHI proofing, a broken delegation chain, depth above the configured limit (default 8), failed attestation, or an approval bound to another workflow. A `dev` or `test` profile flags a baggage mismatch on the audit record and as a span event. A `legacy` or `test` profile still accepts the older C×L inputs that have no THREAD fields. The gateway verifies a JWT-SVID and binds `gen_ai.run.id` from the signed token. Nothing is authorized from baggage.
 - **Kill switch.** `kill_switch_active` denies every call. A missing value is also a deny.
@@ -112,7 +115,7 @@ The gateway supplies every policy input. The agent supplies only the action and 
 
 ### Supply-chain admission
 
-`thread-ward/policies/admission/` is the supply-chain admission policy from the Control Plane supply-chain and ingestion trust addendum. Each record is bound to the bundle manifest by hash.
+the pinned Wardthread package admission policies is the supply-chain admission policy from the Control Plane supply-chain and ingestion trust addendum. Each record is bound to the bundle manifest by hash.
 
 ### Ablation
 
@@ -193,7 +196,7 @@ src/thread_proof/  package, CLI, gate, harness, ablation, graph feedback, regist
 src/thread_proof/corpus/  corpus adapters
 src/thread_proof/runners/ mock-compatible live adapters and cassettes
 src/proofing/      compatibility alias package; same module objects as thread_proof
-../thread-ward/    Wardthread runtime package, including signing and policies
+pinned thread-ward    Wardthread runtime package, including signing and policies
 schemas/           Proofthread runtime copies: shared Draft 0.3 schemas, rubric, and SC checks, plus audit-ref, promotion-manifest, skill-detonation, skill-trace, and tool-card schemas
 corpora/xdr_triage/ synthetic XDR corpus, including P3/P4 splits
 corpora/kev_rapid_response/ synthetic KEV rapid-response corpus

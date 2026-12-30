@@ -88,11 +88,8 @@ def test_convert_ckg_documents_and_workbench_flat():
 
 
 def test_repo_docs_list_five_siem_detection_families():
-    chapter = (ROOT / "09-threat-model-and-response.md").read_text()
-    roadmap = (ROOT / "10-adoption-roadmap.md").read_text()
-    assert "Five families cover most of the table" in chapter
-    assert "Supply-chain drift" in chapter
-    assert "all five detection families" in roadmap
+    # The architecture chapters that name the five SIEM families stay in
+    # Agentic-AI-Control-Plane. This repository still rejects stale four-family wording.
     stale = []
     for path in ROOT.rglob("*.md"):
         text = path.read_text()

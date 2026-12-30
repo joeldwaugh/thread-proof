@@ -9,7 +9,7 @@ description = "Runnable testbed for the Control Plane Proofing Framework"
 readme = "README.md"
 license = { text = "Apache-2.0" }
 requires-python = ">=3.11"
-dependencies = ["thread-ward", "jsonschema>=4.21", "cedarpy>=4.8", "cryptography>=42", "pyyaml>=6"]
+dependencies = ["thread-ward @ git+https://github.com/joeldwaugh/Agentic-AI-Control-Plane.git@a00ecc6abb6c494bbfc9e7b350a92e2e7c037e03#subdirectory=thread-ward", "jsonschema>=4.21", "cedarpy>=4.8", "cryptography>=42", "pyyaml>=6"]
 
 [project.optional-dependencies]
 test = ["pytest>=8"]
@@ -22,6 +22,9 @@ oscal = ["compliance-trestle==5.2.2"]
 [project.scripts]
 proofing = "proofing.cli:main"
 thread-proof = "thread_proof.cli:main"
+
+[tool.hatch.metadata]
+allow-direct-references = true
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/thread_proof", "src/proofing"]
@@ -40,5 +43,5 @@ include = ["src", "schemas", "corpora", "fixtures", "bootstrap", "blueprints", "
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["src", "../thread-ward/src"]
+pythonpath = ["src"]
 addopts = "-p no:cacheprovider"

@@ -1,22 +1,22 @@
 #!/usr/bin/env bash
-# Run every check: OPA, pytest, and CLI smoke tests.
+# Run every Proofthread check: OPA, pytest, and CLI smoke tests.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 OPA="${OPA:-opa}"
 PY="${PYTHON:-python3}"
 export OPA PYTHONDONTWRITEBYTECODE=1
-export PYTHONPATH="$PWD/src:$PWD/../thread-ward/src${PYTHONPATH:+:$PYTHONPATH}"
+export PYTHONPATH="$PWD/src${PYTHONPATH:+:$PYTHONPATH}"
+
+policy_root="$("$PY" -c 'from thread_ward.util import policies_home; print(policies_home())')"
 
 for kind in runtime admission; do
   echo "== OPA $kind"
-  "$OPA" check --strict "../thread-ward/policies/$kind/$kind.rego" "../thread-ward/policies/$kind/${kind}_test.rego"
-  "$OPA" test "../thread-ward/policies/$kind/$kind.rego" "../thread-ward/policies/$kind/${kind}_test.rego"
+  "$OPA" check --strict "$policy_root/$kind/$kind.rego" "$policy_root/$kind/${kind}_test.rego"
+  "$OPA" test "$policy_root/$kind/$kind.rego" "$policy_root/$kind/${kind}_test.rego"
 done
 
 echo "== pytest"
 "$PY" -m pytest -v "$@"
-echo "== Ward pytest"
-(cd ../thread-ward && "$PY" -m pytest -v)
 
 echo "== CLI smoke"
 out="$(mktemp -d)"
