@@ -2,6 +2,7 @@ import json
 
 import pytest
 
+from proofing.bootstrap import discover
 from proofing.harness import default_tools
 from proofing.registry import (RegistryError, active_cards, active_tool_definitions, load_card,
                                load_registry, routing_table)
@@ -28,6 +29,18 @@ def test_candidate_and_revoked_excluded_from_routing():
     routed = set(routing_table(cards))
     assert routed == set(active_tool_definitions(cards))
     assert all(c["card"]["status"] == "active" for c in active_cards(cards))
+
+
+def test_discover_output_loads_as_registry(tmp_path):
+    spec = tmp_path / "openapi.json"
+    spec.write_text(json.dumps({"paths": {"/alerts/{id}": {"get": {
+        "operationId": "xdr.alerts.get", "summary": "Get alert"}}}}))
+    out = tmp_path / "cards"
+    report = discover("openapi", spec, out)
+    assert (out / "discovery-report.json").is_file()
+    cards = load_registry(out)
+    assert len(cards) == report["cards"]
+    assert all(card["card"]["status"] == "candidate" for card in cards)
 
 
 def test_secret_card_rejected(tmp_path):

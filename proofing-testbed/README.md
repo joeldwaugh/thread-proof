@@ -177,7 +177,7 @@ The runner receives the alert and graph context and never the label.
 
 The registry converts Cyber-Knowledge-Graph authoring cards, compiled T2 documents, and the public workbench's flat Tool Card export into this canonical shape before validation. See [docs/tool-card-canonical.md](docs/tool-card-canonical.md).
 
-The Draft 0.3 workbench starter manifest is [`fixtures/workbench/starter-manifest.json`](fixtures/workbench/starter-manifest.json). The live site export captured as [`fixtures/workbench/starter-manifest.live-0.2.0.json`](fixtures/workbench/starter-manifest.live-0.2.0.json) still fails the Draft 0.3 schema with 13 errors; `proofing.workbench.upgrade_starter_manifest` fills the missing fields. The schema is correct.
+The Draft 0.3 workbench starter manifest is [`fixtures/workbench/starter-manifest.json`](fixtures/workbench/starter-manifest.json). The current live site export captured as [`fixtures/workbench/starter-manifest.live-0.3.0.json`](fixtures/workbench/starter-manifest.live-0.3.0.json) validates against the Draft 0.3 schema with 0 errors. The earlier Draft 0.2 capture [`fixtures/workbench/starter-manifest.live-0.2.0.json`](fixtures/workbench/starter-manifest.live-0.2.0.json) remains as a legacy negative case with 13 errors; `proofing.workbench.upgrade_starter_manifest` fills those missing fields.
 
 ### Blueprints and bootstrap
 

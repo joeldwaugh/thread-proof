@@ -33,7 +33,8 @@ def _card_paths(root: Path) -> list[Path]:
     paths = []
     for pat in ("*.json", "*.yaml", "*.yml"):
         paths.extend(sorted(root.glob(pat)))
-    return paths
+    # discover() writes discovery-report.json beside the candidate cards.
+    return [p for p in paths if p.name != "discovery-report.json"]
 
 
 def load_card(path) -> dict:

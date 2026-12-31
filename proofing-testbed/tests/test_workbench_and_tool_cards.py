@@ -9,12 +9,13 @@ from proofing.registry import load_card
 
 
 ROOT = Path(__file__).resolve().parents[2]
-LIVE = data("fixtures", "workbench", "starter-manifest.live-0.2.0.json")
+LEGACY_LIVE = data("fixtures", "workbench", "starter-manifest.live-0.2.0.json")
+LIVE = data("fixtures", "workbench", "starter-manifest.live-0.3.0.json")
 STARTER = data("fixtures", "workbench", "starter-manifest.json")
 
 
-def test_live_workbench_export_has_thirteen_draft_03_errors():
-    errs = schema_errors("bundle-manifest.schema.json", load(LIVE))
+def test_legacy_live_workbench_export_has_thirteen_draft_03_errors():
+    errs = schema_errors("bundle-manifest.schema.json", load(LEGACY_LIVE))
     assert len(errs) == 13, errs
     joined = " ".join(errs)
     for needle in (
@@ -35,12 +36,16 @@ def test_live_workbench_export_has_thirteen_draft_03_errors():
         assert needle in joined
 
 
+def test_live_workbench_export_matches_draft_03():
+    assert schema_errors("bundle-manifest.schema.json", load(LIVE)) == []
+
+
 def test_canonical_workbench_starter_matches_draft_03():
     assert schema_errors("bundle-manifest.schema.json", load(STARTER)) == []
 
 
-def test_upgrade_live_workbench_export_validates():
-    upgraded = upgrade_starter_manifest(load(LIVE))
+def test_upgrade_legacy_live_workbench_export_validates():
+    upgraded = upgrade_starter_manifest(load(LEGACY_LIVE))
     assert schema_errors("bundle-manifest.schema.json", upgraded) == []
     assert upgraded["schema_version"] == "0.3.0"
     assert upgraded["identity"]["scopes"]
