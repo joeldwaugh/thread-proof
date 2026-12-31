@@ -13,6 +13,8 @@
 
 ## Run the checks
 
+CI runs these checks in the `proofing-framework` job. Locally:
+
 ```sh
 python3 examples/gate.py
 python3 examples/validate.py            # requires jsonschema
