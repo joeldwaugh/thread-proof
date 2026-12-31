@@ -1,6 +1,6 @@
 # OSCAL evidence export
 
-Proofthread can export a thin OSCAL evidence package from artifacts that already exist: CI results, skill-detonation results, THREAD-stamped gateway audit records (`gateway_audit_ref`), and the Tool Card registry.
+Proofthread can export a thin OSCAL evidence package from artifacts that already exist: CI results, skill-detonation results, THREAD Run ID-stamped gateway audit records (`gateway_audit_ref`), and the Tool Card registry.
 
 The exporter is optional. Install the extra, then run:
 
@@ -42,7 +42,7 @@ Objective IDs were checked against NIST SP 800-53 catalog release 5.2.0. All of 
 
 | Objective | Check | Limit |
 |---|---|---|
-| `ac-3_obj` | Out-of-scope tool call denied, with THREAD ID and audit ID | gateway-routed calls only |
+| `ac-3_obj` | Out-of-scope tool call denied, with THREAD Run ID and audit ID | gateway-routed calls only |
 | `ac-6_obj` | Tool Card scope versus granted permissions | declared scope versus granted scopes, not every runtime call |
 | `ac-6.9_obj` | Signed audit of privileged calls | gateway-routed calls only |
 | `au-3_obj.a` | Audit records contain event type | gateway-routed calls only |
