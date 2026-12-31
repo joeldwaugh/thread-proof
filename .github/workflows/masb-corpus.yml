@@ -56,7 +56,7 @@ jobs:
           python-version: ${{ env.PYTHON_VERSION }}
 
       - name: Install testbed
-        run: python -m pip install "thread-ward[test] @ git+https://github.com/joeldwaugh/thread-ward.git@eedbd849e79b7b66c2f9121b83ad69d814d4053c#subdirectory=thread-ward" -e "./proofing-testbed[test]"
+        run: .github/scripts/install-locked.sh
 
       - name: Run MASB corpus detonation
         run: .github/scripts/run-masb-corpus.sh
