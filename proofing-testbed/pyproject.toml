@@ -9,7 +9,7 @@ description = "Runnable testbed for the Control Plane Proofing Framework"
 readme = "README.md"
 license = { text = "Apache-2.0" }
 requires-python = ">=3.11"
-dependencies = ["thread-ward @ git+https://github.com/joeldwaugh/Agentic-AI-Control-Plane.git@a00ecc6abb6c494bbfc9e7b350a92e2e7c037e03#subdirectory=thread-ward", "jsonschema>=4.21", "cedarpy>=4.8", "cryptography>=42", "pyyaml>=6"]
+dependencies = ["thread-ward @ git+https://github.com/joeldwaugh/thread-ward.git@eedbd849e79b7b66c2f9121b83ad69d814d4053c#subdirectory=thread-ward", "jsonschema>=4.21", "cedarpy>=4.8", "cryptography>=42", "pyyaml>=6"]
 
 [project.optional-dependencies]
 test = ["pytest>=8"]

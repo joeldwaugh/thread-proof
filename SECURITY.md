@@ -33,6 +33,6 @@ Published finding counts are valid only when they cite a GitHub Actions run
 URL for that commit. See [TESTING.md](TESTING.md) and
 [docs/security-scanning.md](docs/security-scanning.md).
 
-Wardthread runtime scanning stays in
-[Agentic-AI-Control-Plane](https://github.com/joeldwaugh/Agentic-AI-Control-Plane).
+Wardthread runtime scanning lives in
+[joeldwaugh/thread-ward](https://github.com/joeldwaugh/thread-ward).
 This repository pins that package by full commit SHA.

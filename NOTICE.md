@@ -3,8 +3,8 @@
 This product includes work credited in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
 Proofthread depends on Wardthread (`thread-ward`) from
-[Agentic-AI-Control-Plane](https://github.com/joeldwaugh/Agentic-AI-Control-Plane)
-at commit `a00ecc6abb6c494bbfc9e7b350a92e2e7c037e03`.
+[joeldwaugh/thread-ward](https://github.com/joeldwaugh/thread-ward)
+at commit `eedbd849e79b7b66c2f9121b83ad69d814d4053c`.
 
 Advisory skill-sandbox comparison uses these third-party works. Neither codebase is vendored in this repository. CI fetches each one at a pinned commit SHA.
 

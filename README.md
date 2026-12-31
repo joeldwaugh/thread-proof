@@ -8,14 +8,14 @@ Proofthread is the proofing framework and runnable testbed for the THREAD Archit
 
 **Licence:** Dual-licensed. Prose, specifications, and documentation are under Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0). Code, policies, JSON schemas, scripts, and tests are under Apache License 2.0. See [LICENSE](LICENSE).
 
-This repository was split from [Agentic-AI-Control-Plane](https://github.com/joeldwaugh/Agentic-AI-Control-Plane) at commit `a00ecc6abb6c494bbfc9e7b350a92e2e7c037e03`. That repository remains Wardthread, the Agentic AI Control Plane, and the home of the architecture paper. Chartthread is the Cyber Knowledge Graph (`joeldwaugh/Cyber-Knowledge-Graph`). THREAD is the workflow-ID and delegation-chain specification.
+This repository was split from [Agentic-AI-Control-Plane](https://github.com/joeldwaugh/Agentic-AI-Control-Plane) at commit `a00ecc6abb6c494bbfc9e7b350a92e2e7c037e03`. That repository remains the home of the architecture paper and the shared THREAD contracts. Wardthread now lives in [joeldwaugh/thread-ward](https://github.com/joeldwaugh/thread-ward). Chartthread is the Cyber Knowledge Graph (`joeldwaugh/Cyber-Knowledge-Graph`). THREAD is the workflow-ID and delegation-chain specification.
 
 **THREAD Architecture names.** Public names are Wardthread, Proofthread, Chartthread, Guardloom, and Lurethread. Code names are `thread_ward`, `thread_proof`, `thread_chart`, `thread_loom`, and `thread_lure`. The testbed distribution is `thread-proof` and the import package is `thread_proof`. The previous `proofing` import path and CLI remain as compatibility aliases. Existing virtualenvs must uninstall `proofing-testbed` before installing `thread-proof`.
 
-Wardthread stays in Control Plane. This repository depends on it by git URL at a full commit SHA:
+This repository depends on Wardthread by git URL at a full commit SHA:
 
 ```
-thread-ward @ git+https://github.com/joeldwaugh/Agentic-AI-Control-Plane.git@a00ecc6abb6c494bbfc9e7b350a92e2e7c037e03#subdirectory=thread-ward
+thread-ward @ git+https://github.com/joeldwaugh/thread-ward.git@eedbd849e79b7b66c2f9121b83ad69d814d4053c#subdirectory=thread-ward
 ```
 
 ## Contents
@@ -35,7 +35,7 @@ thread-ward @ git+https://github.com/joeldwaugh/Agentic-AI-Control-Plane.git@a00
 | [NOTICE.md](NOTICE.md) | Short third-party credit list, including SkillTrace and MaliciousAgentSkillsBench |
 | [SECURITY.md](SECURITY.md) | Private vulnerability reporting and scanning summary |
 
-The Control Plane architecture paper, THREAD specification, and Wardthread runtime remain in [Agentic-AI-Control-Plane](https://github.com/joeldwaugh/Agentic-AI-Control-Plane).
+The Control Plane architecture paper and THREAD specification remain in [Agentic-AI-Control-Plane](https://github.com/joeldwaugh/Agentic-AI-Control-Plane). The Wardthread runtime lives in [joeldwaugh/thread-ward](https://github.com/joeldwaugh/thread-ward).
 
 ## Install
 
@@ -44,7 +44,7 @@ Requires Python 3.11+ and [OPA](https://www.openpolicyagent.org/) 1.x on `PATH`.
 ```sh
 python3 -m venv .venv
 . .venv/bin/activate
-pip install "thread-ward[test] @ git+https://github.com/joeldwaugh/Agentic-AI-Control-Plane.git@a00ecc6abb6c494bbfc9e7b350a92e2e7c037e03#subdirectory=thread-ward"
+pip install "thread-ward[test] @ git+https://github.com/joeldwaugh/thread-ward.git@eedbd849e79b7b66c2f9121b83ad69d814d4053c#subdirectory=thread-ward"
 pip install -e "./proofing-testbed[test]"
 ```
 
@@ -73,7 +73,7 @@ This repository does not vendor the following projects. CI fetches each one at a
 
 - **SkillTrace**, by JP (`handcraftedbygod`). MIT License, Copyright (c) 2026 JP. https://github.com/handcraftedbygod/SkillTrace. Advisory job `skilltrace-advisory` pins commit `8cb29ffabf6a96c33595f4bb6d927940615f433f`.
 - **MaliciousAgentSkillsBench**, by Yi Liu, Zhihao Chen, Yanjun Zhang, Gelei Deng, Yuekang Li, Jianting Ning, and Leo Yu Zhang. MIT License, Copyright (c) 2025 MaliciousAgentSkillsBench Contributors. https://github.com/protectskills/MaliciousAgentSkillsBench. Advisory job `masb-corpus` pins commit `f7d28b1a9de4eb33d552529cf79d1065d765f6c3`. Please cite: Yi Liu et al., *"Do Not Mention This to the User": Detecting and Understanding Malicious Agent Skills in the Wild*, USENIX Security 2026, arXiv:2602.06547, https://arxiv.org/abs/2602.06547.
-- **Wardthread** (`thread-ward`) from Agentic-AI-Control-Plane at `a00ecc6abb6c494bbfc9e7b350a92e2e7c037e03`. Dual-licensed on the same terms as this repository.
+- **Wardthread** (`thread-ward`) from [joeldwaugh/thread-ward](https://github.com/joeldwaugh/thread-ward) at `eedbd849e79b7b66c2f9121b83ad69d814d4053c`. Dual-licensed on the same terms as this repository.
 - Runtime and CI tools: jsonschema (MIT), cedarpy and Cedar (Apache-2.0), cryptography (Apache-2.0 OR BSD-3-Clause), PyYAML (MIT), pytest (MIT), hatchling (MIT), Open Policy Agent (Apache-2.0), zizmor (MIT), CodeQL Action (MIT), Semgrep CE (LGPL-2.1), Bandit (Apache-2.0), OSV-Scanner (Apache-2.0), pip-audit (Apache-2.0), gitleaks (MIT), Trivy (Apache-2.0), hadolint (GPL-3.0), OpenSSF Scorecard (Apache-2.0), compliance-trestle (Apache-2.0), and the optional AgentDojo, τ-bench, pySigma, and sigstore extras.
 
 See [NOTICE.md](NOTICE.md) and [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).

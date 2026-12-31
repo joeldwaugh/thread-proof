@@ -5,7 +5,7 @@ export OPA PYTHON
 .PHONY: install opa test check fixtures
 
 install:
-	$(PYTHON) -m pip install "thread-ward[test] @ git+https://github.com/joeldwaugh/Agentic-AI-Control-Plane.git@a00ecc6abb6c494bbfc9e7b350a92e2e7c037e03#subdirectory=thread-ward" -e ".[test]"
+	$(PYTHON) -m pip install "thread-ward[test] @ git+https://github.com/joeldwaugh/thread-ward.git@eedbd849e79b7b66c2f9121b83ad69d814d4053c#subdirectory=thread-ward" -e ".[test]"
 	@echo "Distribution name is thread-proof. Existing virtualenvs must uninstall proofing-testbed before installing thread-proof."
 
 opa:
