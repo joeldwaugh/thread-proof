@@ -14,7 +14,7 @@ The repository itself stays dual-licensed: Apache-2.0 for code, policies, and sc
 
 None. No third-party source, schema dump, or dataset is committed.
 
-Shared THREAD contract schemas under `contracts/` are copies from [Agentic-AI-Control-Plane](https://github.com/joeldwaugh/Agentic-AI-Control-Plane) at `a00ecc6abb6c494bbfc9e7b350a92e2e7c037e03`. Schema `$id` values are unchanged.
+Shared THREAD contract schemas under `contracts/` are copies from [thread-architecture](https://github.com/joeldwaugh/thread-architecture) at `a00ecc6abb6c494bbfc9e7b350a92e2e7c037e03`. Schema `$id` values are unchanged.
 
 ## Wardthread dependency
 
@@ -105,7 +105,7 @@ These works are cited. Their texts and datasets are not redistributed here.
 
 | Repository | Relationship | License |
 |---|---|---|
-| [Agentic-AI-Control-Plane](https://github.com/joeldwaugh/Agentic-AI-Control-Plane) | Architecture paper, shared contracts, and source of this split at `a00ecc6abb6c494bbfc9e7b350a92e2e7c037e03` | Apache-2.0 for code; CC BY-NC 4.0 for docs |
+| [thread-architecture](https://github.com/joeldwaugh/thread-architecture) | Architecture paper, shared contracts, and source of this split at `a00ecc6abb6c494bbfc9e7b350a92e2e7c037e03`. Formerly Agentic-AI-Control-Plane. | Apache-2.0 for code; CC BY-NC 4.0 for docs |
 | [thread-ward](https://github.com/joeldwaugh/thread-ward) | Wardthread runtime pinned at `eedbd849e79b7b66c2f9121b83ad69d814d4053c` | Apache-2.0 for code; CC BY-NC 4.0 for docs |
 | [Cyber-Knowledge-Graph](https://github.com/joeldwaugh/Cyber-Knowledge-Graph) | Read-only graph adapter and T2 Tool Card source format | Apache-2.0 for code; CC BY-NC 4.0 for docs |
 

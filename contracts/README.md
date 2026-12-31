@@ -1,6 +1,6 @@
 # THREAD contracts
 
-These files are pinned copies from [Agentic-AI-Control-Plane](https://github.com/joeldwaugh/Agentic-AI-Control-Plane) at commit `a00ecc6abb6c494bbfc9e7b350a92e2e7c037e03`. Schema `$id` values are unchanged. `python3 .github/scripts/check-contract-copies.py` fails when a Proofthread runtime copy differs from this tree.
+These files are pinned copies from [thread-architecture](https://github.com/joeldwaugh/thread-architecture) at commit `a00ecc6abb6c494bbfc9e7b350a92e2e7c037e03`. Schema `$id` values are unchanged. `python3 .github/scripts/check-contract-copies.py` fails when a Proofthread runtime copy differs from this tree.
 
 `contracts/schemas/` is the canonical home for shared THREAD contracts. `contracts.lock.json` pins Proofthread runtime copies to those files.
 

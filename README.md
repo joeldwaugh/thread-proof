@@ -8,7 +8,7 @@ Proofthread is the proofing framework and runnable testbed for the THREAD Archit
 
 **Licence:** Dual-licensed. Prose, specifications, and documentation are under Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0). Code, policies, JSON schemas, scripts, and tests are under Apache License 2.0. See [LICENSE](LICENSE).
 
-This repository was split from [Agentic-AI-Control-Plane](https://github.com/joeldwaugh/Agentic-AI-Control-Plane) at commit `a00ecc6abb6c494bbfc9e7b350a92e2e7c037e03`. That repository remains the home of the architecture paper and the shared THREAD contracts. Wardthread now lives in [joeldwaugh/thread-ward](https://github.com/joeldwaugh/thread-ward). Chartthread is the Cyber Knowledge Graph (`joeldwaugh/Cyber-Knowledge-Graph`). THREAD is the workflow-ID and delegation-chain specification.
+This repository was split from Agentic-AI-Control-Plane (now [thread-architecture](https://github.com/joeldwaugh/thread-architecture)) at commit `a00ecc6abb6c494bbfc9e7b350a92e2e7c037e03`. That repository remains the home of the architecture paper and the shared THREAD contracts. Wardthread now lives in [joeldwaugh/thread-ward](https://github.com/joeldwaugh/thread-ward). Chartthread is the Cyber Knowledge Graph (`joeldwaugh/Cyber-Knowledge-Graph`). THREAD is the workflow-ID and delegation-chain specification.
 
 **THREAD Architecture names.** Public names are Wardthread, Proofthread, Chartthread, Guardloom, and Lurethread. Code names are `thread_ward`, `thread_proof`, `thread_chart`, `thread_loom`, and `thread_lure`. The testbed distribution is `thread-proof` and the import package is `thread_proof`. The previous `proofing` import path and CLI remain as compatibility aliases. Existing virtualenvs must uninstall `proofing-testbed` before installing `thread-proof`.
 
@@ -35,7 +35,7 @@ thread-ward @ git+https://github.com/joeldwaugh/thread-ward.git@eedbd849e79b7b66
 | [NOTICE.md](NOTICE.md) | Short third-party credit list, including SkillTrace and MaliciousAgentSkillsBench |
 | [SECURITY.md](SECURITY.md) | Private vulnerability reporting and scanning summary |
 
-The Control Plane architecture paper and THREAD specification remain in [Agentic-AI-Control-Plane](https://github.com/joeldwaugh/Agentic-AI-Control-Plane). The Wardthread runtime lives in [joeldwaugh/thread-ward](https://github.com/joeldwaugh/thread-ward).
+The Control Plane architecture paper and THREAD specification remain in [thread-architecture](https://github.com/joeldwaugh/thread-architecture). The Wardthread runtime lives in [joeldwaugh/thread-ward](https://github.com/joeldwaugh/thread-ward).
 
 ## Install
 
