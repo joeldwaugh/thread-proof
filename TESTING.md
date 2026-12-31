@@ -67,7 +67,7 @@ Machine-readable files in the artifacts:
 ```sh
 python3 -m venv .venv
 . .venv/bin/activate
-pip install "thread-ward[test] @ git+https://github.com/joeldwaugh/Agentic-AI-Control-Plane.git@a00ecc6abb6c494bbfc9e7b350a92e2e7c037e03#subdirectory=thread-ward"
+pip install "thread-ward[test] @ git+https://github.com/joeldwaugh/thread-ward.git@eedbd849e79b7b66c2f9121b83ad69d814d4053c#subdirectory=thread-ward"
 pip install -e "./proofing-testbed[test]"
 cd proofing-testbed
 ./scripts/test.sh

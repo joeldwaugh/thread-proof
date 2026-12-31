@@ -5,7 +5,7 @@ Proofthread can export a thin OSCAL evidence package from artifacts that already
 The exporter is optional. Install the extra, then run:
 
 ```sh
-pip install "thread-ward @ git+https://github.com/joeldwaugh/Agentic-AI-Control-Plane.git@a00ecc6abb6c494bbfc9e7b350a92e2e7c037e03#subdirectory=thread-ward"
+pip install "thread-ward @ git+https://github.com/joeldwaugh/thread-ward.git@eedbd849e79b7b66c2f9121b83ad69d814d4053c#subdirectory=thread-ward"
 pip install -e "./proofing-testbed[oscal]"
 proofing export-oscal --out runs/oscal --collect-runtime \
   --ci-results ci-results --skilldet ci-results/skill-detonation \

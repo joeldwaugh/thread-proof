@@ -90,4 +90,4 @@ Working tree size is 1,624,760 bytes. The filtered `.git` directory is about 640
 
 ## Wardthread pin for the seed
 
-The filtered tree does not contain `thread-ward/`. The first thread-proof pull request should depend on Wardthread by git URL at a full Control Plane SHA, with `#subdirectory=thread-ward`. The source SHA for that pin is `a00ecc6abb6c494bbfc9e7b350a92e2e7c037e03`. `thread-ward/` last changed in `a52343136561c612527195069e354d944dd6b2dd`.
+The filtered tree does not contain `thread-ward/`. The first thread-proof pull request depended on Wardthread by git URL at Control Plane `a00ecc6abb6c494bbfc9e7b350a92e2e7c037e03`, with `#subdirectory=thread-ward`. The current pin is `joeldwaugh/thread-ward` at `eedbd849e79b7b66c2f9121b83ad69d814d4053c`.
