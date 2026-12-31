@@ -73,10 +73,8 @@ Benign fixtures stay in scope.
 | [OpenSSF Scorecard](https://github.com/ossf/scorecard-action) | Apache-2.0 | Supply-chain posture: pinning, token permissions, SAST, Dependabot | Never; SARIF only | All Scorecard findings |
 | [Dependabot](https://docs.github.com/en/code-security/dependabot) | GitHub service | Weekly version updates for pip, Actions, and Docker | Not a CI gate | Update PRs |
 
-Python dependencies are version ranges in `proofing-testbed/pyproject.toml`. Wardthread is pinned by git URL at a full Control Plane SHA.
-There is no hashed lockfile. CI resolves the extras into a temporary freeze
-file for OSV-Scanner and pip-audit. That freeze is an artifact, not a
-committed lockfile.
+Python dependencies are version ranges in `proofing-testbed/pyproject.toml`. Wardthread is pinned by git URL at a full SHA.
+`proofing-testbed/requirements.txt` is the hashed lockfile for all supported extras. CI installs it with `pip --require-hashes`. OSV-Scanner reads the lockfile. pip-audit reads pins exported from the lockfile.
 
 GitHub dependency review needs the repository dependency graph. If that
 setting is off, the workflow records the API failure and falls back to a
@@ -180,8 +178,8 @@ matching file is under an ignored fixture path.
 - Languages in this repo are Python, GitHub Actions YAML, Dockerfile,
   Compose, Rego, Cedar, Shell, and Makefile. CodeQL covers Python and
   Actions only. The coverage map records the rest.
-- There is no `requirements.txt` or lockfile. Dependency scans must resolve
-  extras first.
+- `proofing-testbed/requirements.txt` is the hashed lockfile. CI installs it
+  with `pip --require-hashes`.
 - The `[oscal]` extra is optional and is installed by the `oscal-export` CI
   job. Default test jobs do not install `orjson`.
 - Skill-detonation fixtures and MASB handling are unique to this repo.
