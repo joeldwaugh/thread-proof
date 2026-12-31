@@ -2101,9 +2101,9 @@ sigstore==4.6.0 \
     --hash=sha256:df10bc2b87b821df0922405377305b875894e6ce6007175b3eddb3bcc9b23cfa
     # via
     #   thread-proof (proofing-testbed/pyproject.toml)
-sigstore-models==0.0.6 \
-    --hash=sha256:5201a68f4d7d0f8bec1e2f4378eb646b084c52609a4e31db8c385095fff68b2e \
-    --hash=sha256:c766c09470c2a7e8a4a333c893f07e2001c56a3ff1757b1a246119f53169a849
+sigstore-models==0.0.8 \
+    --hash=sha256:1635bd52e70a1e2b365222313d536e9c317b46cf809faf0bf9ff1a6d3fa82e53 \
+    --hash=sha256:ad465236b3620797dd41afb0f50b883392a5b684d8c667b4d32745fa170e6387
     # via
     #   sigstore
 sigstore-rekor-types==0.0.18 \
@@ -2125,9 +2125,9 @@ sniffio==1.3.1 \
     #   google-genai
     #   langsmith
     #   openai
-tenacity==9.1.4 \
-    --hash=sha256:6095a360c919085f28c6527de529e76a06ad89b23659fa881ae0649b867a9d55 \
-    --hash=sha256:adb31d4c263f2bd041081ab33b498309a57c77f9acf2db65aadf0898179cf93a
+tenacity==9.2.1 \
+    --hash=sha256:9e56f17539296baab7beabb08b92f6ee3d7be92d8be72d763360677c2ad6580e \
+    --hash=sha256:a606b5c808d0cded4a359d5b9932d867ff2a6a6b64d37350260fd01bbdf83839
     # via
     #   agentdojo
     #   google-genai
