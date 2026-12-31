@@ -49,7 +49,7 @@ The malicious and gated samples are test fixtures. They contain fake canary toke
 4. Attach host-side `strace -f -ff` to the container init PID before the driver starts. Trace `execve`, `open`/`openat`, `connect`, and `sendto`.
 5. Drive the skill with the deterministic scripted model. Replay and lab modes exist; lab mode is off in CI.
 6. Stamp every event with `gen_ai.run.id` from `proofing.thread.mint_workflow_id()`.
-7. The harness tool gateway runs under the default `production` THREAD profile. Each tool call records `thread_required`, `workflow_id`, `token_workflow_id`, and `baggage_workflow_id`. Baggage carries the same minted ID as the token copy. The test profile is not used, because it would allow missing THREAD fields and hide a production deny.
+7. The harness tool gateway runs under the default `production` THREAD Run ID profile. Each tool call records `thread_required`, `workflow_id`, `token_workflow_id`, and `baggage_workflow_id`. Baggage carries the same minted ID as the token copy. The test profile is not used, because it would allow missing THREAD Run ID fields and hide a production deny.
 
 `collect.lure.test` uses the reserved `.test` suffix and resolves only to the sink.
 
