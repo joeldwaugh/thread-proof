@@ -58,7 +58,7 @@ This repository's converter remains the compatibility shim for Tool Card shape d
 
 ## Workbench follow-up (site, not this repository)
 
-The public workbench at `/presentations/proofing-framework` still exports a Draft 0.2 starter manifest (13 schema errors) and a flat Tool Card. After this pull request, the site should:
+The public workbench at `/presentations/proofing-framework` now exports a Draft 0.3 starter manifest that validates with 0 errors. The earlier Draft 0.2 capture remains as a legacy negative case. The site may still export a flat Tool Card:
 
 - Export `proofing-testbed/fixtures/workbench/starter-manifest.json` or call the same Draft 0.3 fields.
 - Export canonical `{card, links}` Tool Cards, or keep the flat builder and convert with `to_canonical`.

@@ -1,8 +1,8 @@
 """Upgrade a workbench starter manifest to Proofing Framework Draft 0.3.
 
-The public workbench still exports schema_version 0.2.0 and omits identity,
-evaluation, and several Draft 0.3 required objects. The Draft 0.3 schema is
-correct; this helper fills the missing starter fields so the export validates.
+The public workbench now exports schema_version 0.3.0. This helper still
+upgrades a legacy Draft 0.2 starter that omits identity, evaluation, and
+several Draft 0.3 required objects so that older export validates.
 Placeholder digests are workbench stand-ins and must be replaced before a
 real release gate.
 """
