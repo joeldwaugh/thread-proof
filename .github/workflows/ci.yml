@@ -326,6 +326,37 @@ jobs:
           retention-days: 90
           if-no-files-found: warn
 
+  proofing-framework:
+    name: proofing-framework
+    runs-on: ubuntu-24.04
+    env:
+      OPA: ${{ github.workspace }}/.tools/opa
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up testbed
+        uses: $/.github/actions/setup-testbed
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          opa-version: ${{ env.OPA_VERSION }}
+
+      - name: Run proofing-framework example and policy checks
+        run: .github/scripts/run-framework-checks.sh
+        env:
+          RESULTS_DIR: ${{ github.workspace }}/ci-results/proofing-framework
+
+      - name: Upload proofing-framework results
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: proofing-framework-results
+          path: ci-results/proofing-framework
+          retention-days: 90
+          if-no-files-found: warn
+
   oscal-export:
     name: oscal-export
     runs-on: ubuntu-24.04
@@ -389,6 +420,7 @@ jobs:
       - skill-detonation
       - package
       - contract-copies
+      - proofing-framework
     steps:
       - name: Check out
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -413,6 +445,7 @@ jobs:
           SKILL_DETONATION_RESULT: ${{ needs.skill-detonation.result }}
           PACKAGE_RESULT: ${{ needs.package.result }}
           CONTRACT_COPIES_RESULT: ${{ needs.contract-copies.result }}
+          PROOFING_FRAMEWORK_RESULT: ${{ needs.proofing-framework.result }}
         run: |
           python3 .github/scripts/write-combined-summary.py \
             --commit "$COMMIT_SHA" \
@@ -429,6 +462,7 @@ jobs:
             --suite "skill-detonation" skill-detonation-results \
             --suite "package" package-results \
             --suite "contract copies" contract-copies-results \
+            --suite "proofing-framework" proofing-framework-results \
             --job-result "zizmor" "$ZIZMOR_RESULT" \
             --job-result "OPA runtime" "$OPA_RUNTIME_RESULT" \
             --job-result "OPA admission" "$OPA_ADMISSION_RESULT" \
@@ -438,7 +472,8 @@ jobs:
             --job-result "CLI smoke" "$CLI_SMOKE_RESULT" \
             --job-result "skill-detonation" "$SKILL_DETONATION_RESULT" \
             --job-result "package" "$PACKAGE_RESULT" \
-            --job-result "contract copies" "$CONTRACT_COPIES_RESULT"
+            --job-result "contract copies" "$CONTRACT_COPIES_RESULT" \
+            --job-result "proofing-framework" "$PROOFING_FRAMEWORK_RESULT"
 
       - name: Upload combined summary
         if: always()

@@ -33,6 +33,7 @@ It runs the same checks as `proofing-testbed/scripts/test.sh`, split so each sui
 | skill-detonation | dynamic detonation of the sample skills, with plan, trace, coverage, and verdict | `skill-detonation-results` |
 | package | build the `thread-proof` wheel and sdist, install the pinned `thread-ward` package alone and fail if it imports Proofthread, then install both and run old and new imports plus both CLIs | `package-results` |
 | contract copies | pinned contract copies match `contracts.lock.json`, and representative fixtures validate under old and new schema identifiers | `contract-copies-results` |
+| proofing-framework | `examples/gate.py`, `examples/validate.py`, OPA and Cedar policy examples, and the Rego/Cedar differential check | `proofing-framework-results` |
 | oscal-export | optional OSCAL export of this run's artifacts, validated with trestle | `oscal-export-results` |
 | CI summary | combined counts for the commit | `ci-summary` |
 
