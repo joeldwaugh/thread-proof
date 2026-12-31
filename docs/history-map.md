@@ -6,7 +6,7 @@ This file records how `joeldwaugh/thread-proof` history was split from Control P
 
 | Field | Value |
 |---|---|
-| Source repository | `https://github.com/joeldwaugh/Agentic-AI-Control-Plane` |
+| Source repository | `https://github.com/joeldwaugh/Agentic-AI-Control-Plane` (now `https://github.com/joeldwaugh/thread-architecture`) |
 | Source branch | `main` |
 | Source commit | `a00ecc6abb6c494bbfc9e7b350a92e2e7c037e03` |
 | Source commit subject | Add standalone Wardthread pytest and PEP both CI jobs. (#64) |
@@ -19,6 +19,7 @@ The clone used for the split was:
 
 ```sh
 git clone --no-local --single-branch --branch main https://github.com/joeldwaugh/Agentic-AI-Control-Plane.git thread-proof-split
+# The source repository is now https://github.com/joeldwaugh/thread-architecture. The old URL redirects.
 ```
 
 That clone contained 24 commits, all on `main`, and `HEAD` was `a00ecc6abb6c494bbfc9e7b350a92e2e7c037e03`.
