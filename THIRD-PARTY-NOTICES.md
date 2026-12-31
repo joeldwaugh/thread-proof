@@ -2,7 +2,7 @@
 
 This file inventories every third-party dependency, vendored file, dataset, and referenced framework used or cited by this repository. Every reuse of someone else's open source is credited here.
 
-This repository does **not** vendor MITRE ATLAS, ATT&CK, D3FEND, OCSF, OpenTelemetry, NIST, CoSAI, OWASP, CISA KEV, AgentDojo, or τ-bench data or code. Technique identifiers, control names, and short citations appear in the Proofing Framework and testbed documentation. The companion [Cyber-Knowledge-Graph](https://github.com/joeldwaugh/Cyber-Knowledge-Graph) repository fetches public framework files at load time; its `sources/` directory is not copied here.
+This repository does **not** vendor MITRE ATLAS, ATT&CK, D3FEND, OCSF, OpenTelemetry, NIST, CoSAI, OWASP, CISA KEV, AgentDojo, or τ-bench data or code. Technique identifiers, control names, and short citations appear in the Proofing Framework and testbed documentation. The companion [Cyber-Knowledge-Graph](https://github.com/joeldwaugh/thread-chart) repository fetches public framework files at load time; its `sources/` directory is not copied here.
 
 There is no `sources/` directory in this repository. Synthetic corpora under `proofing-testbed/corpora/` were generated for this project and are not third-party datasets.
 
@@ -107,7 +107,7 @@ These works are cited. Their texts and datasets are not redistributed here.
 |---|---|---|
 | [thread-architecture](https://github.com/joeldwaugh/thread-architecture) | Architecture paper, shared contracts, and source of this split at `a00ecc6abb6c494bbfc9e7b350a92e2e7c037e03`. Formerly Agentic-AI-Control-Plane. | Apache-2.0 for code; CC BY-NC 4.0 for docs |
 | [thread-ward](https://github.com/joeldwaugh/thread-ward) | Wardthread runtime pinned at `eedbd849e79b7b66c2f9121b83ad69d814d4053c` | Apache-2.0 for code; CC BY-NC 4.0 for docs |
-| [Cyber-Knowledge-Graph](https://github.com/joeldwaugh/Cyber-Knowledge-Graph) | Read-only graph adapter and T2 Tool Card source format | Apache-2.0 for code; CC BY-NC 4.0 for docs |
+| [Cyber-Knowledge-Graph](https://github.com/joeldwaugh/thread-chart) | Read-only graph adapter and T2 Tool Card source format | Apache-2.0 for code; CC BY-NC 4.0 for docs |
 
 ## Marks
 

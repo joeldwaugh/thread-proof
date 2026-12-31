@@ -44,7 +44,7 @@ The registry calls `to_canonical` before schema validation, so a graph authoring
 
 ## What Cyber-Knowledge-Graph needs to change
 
-Do the remaining items in a follow-up pull request on `joeldwaugh/Cyber-Knowledge-Graph`. Do not mix them into the Control Plane pull request.
+Do the remaining items in a follow-up pull request on `joeldwaugh/thread-chart`. Do not mix them into the Control Plane pull request.
 
 1. **OI-01, placeholder schema namespace.** Closed in Cyber-Knowledge-Graph PR #12 (`63af0b0116326a92652502c704a4b46a25d089e7`). Chartthread now uses `https://joelwaugh.pages.dev/schemas/thread/v1/chart/schema` and prefix `https://joelwaugh.pages.dev/schemas/thread/v1/chart/schema/`, as recorded in [`../../contracts/registry.json`](../../contracts/registry.json). Readers still accept the legacy `https://atlas-kg.example/schema` values.
 2. **Adopt the canonical Tool Card fields on class `Tool`.** Add slots `coverage_state`, `consequence_class`, and `artifact_sha256` (or treat `definition_digest` as the same digest and emit `artifact_sha256` on export). Keep `answers`, `call_template`, `mcp_server`, and `gateway_tool_ref`.
