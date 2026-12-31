@@ -29,16 +29,11 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Install pinned zizmor
-        run: .github/scripts/install-zizmor.sh "$GITHUB_WORKSPACE/.tools"
-        env:
-          ZIZMOR_VERSION: ${{ env.ZIZMOR_VERSION }}
-
-      - name: Lint workflows offline
-        run: .github/scripts/run-zizmor.sh
-        env:
-          ZIZMOR: ${{ github.workspace }}/.tools/zizmor
-          RESULTS_DIR: ${{ github.workspace }}/ci-results/zizmor
+      - name: Install and run zizmor
+        uses: joeldwaugh/thread-architecture/.github/actions/zizmor@2ea78a4b961487ff35a60f767b138790b6947148
+        with:
+          version: ${{ env.ZIZMOR_VERSION }}
+          commit: ${{ env.COMMIT_SHA }}
 
       - name: Upload zizmor results
         if: always()
@@ -434,46 +429,34 @@ jobs:
 
       - name: Write combined job summary
         id: summary
-        env:
-          ZIZMOR_RESULT: ${{ needs.zizmor.result }}
-          OPA_RUNTIME_RESULT: ${{ needs.opa-runtime.result }}
-          OPA_ADMISSION_RESULT: ${{ needs.opa-admission.result }}
-          PYTEST_RESULT: ${{ needs.pytest.result }}
-          WORKBENCH_RESULT: ${{ needs.workbench-starter.result }}
-          PEP_BOTH_RESULT: ${{ needs.pep-both.result }}
-          CLI_SMOKE_RESULT: ${{ needs.cli-smoke.result }}
-          SKILL_DETONATION_RESULT: ${{ needs.skill-detonation.result }}
-          PACKAGE_RESULT: ${{ needs.package.result }}
-          CONTRACT_COPIES_RESULT: ${{ needs.contract-copies.result }}
-          PROOFING_FRAMEWORK_RESULT: ${{ needs.proofing-framework.result }}
-        run: |
-          python3 .github/scripts/write-combined-summary.py \
-            --commit "$COMMIT_SHA" \
-            --run-url "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}" \
-            --artifacts-dir artifacts \
-            --out ci-results/ci-summary/summary.md \
-            --suite "zizmor" zizmor-results \
-            --suite "OPA runtime" opa-runtime-results \
-            --suite "OPA admission" opa-admission-results \
-            --suite "pytest" pytest-results \
-            --suite "Workbench starter validation" workbench-starter-results \
-            --suite "PEP both gates" pep-both-results \
-            --suite "CLI smoke" cli-smoke-results \
-            --suite "skill-detonation" skill-detonation-results \
-            --suite "package" package-results \
-            --suite "contract copies" contract-copies-results \
-            --suite "proofing-framework" proofing-framework-results \
-            --job-result "zizmor" "$ZIZMOR_RESULT" \
-            --job-result "OPA runtime" "$OPA_RUNTIME_RESULT" \
-            --job-result "OPA admission" "$OPA_ADMISSION_RESULT" \
-            --job-result "pytest" "$PYTEST_RESULT" \
-            --job-result "Workbench starter validation" "$WORKBENCH_RESULT" \
-            --job-result "PEP both gates" "$PEP_BOTH_RESULT" \
-            --job-result "CLI smoke" "$CLI_SMOKE_RESULT" \
-            --job-result "skill-detonation" "$SKILL_DETONATION_RESULT" \
-            --job-result "package" "$PACKAGE_RESULT" \
-            --job-result "contract copies" "$CONTRACT_COPIES_RESULT" \
-            --job-result "proofing-framework" "$PROOFING_FRAMEWORK_RESULT"
+        uses: joeldwaugh/thread-architecture/.github/actions/ci-summary@2ea78a4b961487ff35a60f767b138790b6947148
+        with:
+          commit: ${{ env.COMMIT_SHA }}
+          run-url: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          suites: |
+            zizmor|zizmor-results
+            OPA runtime|opa-runtime-results
+            OPA admission|opa-admission-results
+            pytest|pytest-results
+            Workbench starter validation|workbench-starter-results
+            PEP both gates|pep-both-results
+            CLI smoke|cli-smoke-results
+            skill-detonation|skill-detonation-results
+            package|package-results
+            contract copies|contract-copies-results
+            proofing-framework|proofing-framework-results
+          job-results: |
+            zizmor|${{ needs.zizmor.result }}
+            OPA runtime|${{ needs.opa-runtime.result }}
+            OPA admission|${{ needs.opa-admission.result }}
+            pytest|${{ needs.pytest.result }}
+            Workbench starter validation|${{ needs.workbench-starter.result }}
+            PEP both gates|${{ needs.pep-both.result }}
+            CLI smoke|${{ needs.cli-smoke.result }}
+            skill-detonation|${{ needs.skill-detonation.result }}
+            package|${{ needs.package.result }}
+            contract copies|${{ needs.contract-copies.result }}
+            proofing-framework|${{ needs.proofing-framework.result }}
 
       - name: Upload combined summary
         if: always()
