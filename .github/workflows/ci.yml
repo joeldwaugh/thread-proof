@@ -381,7 +381,7 @@ jobs:
           opa-version: ${{ env.OPA_VERSION }}
 
       - name: Install pinned compliance-trestle
-        run: python -m pip install "thread-ward @ git+https://github.com/joeldwaugh/thread-ward.git@eedbd849e79b7b66c2f9121b83ad69d814d4053c#subdirectory=thread-ward" -e "./proofing-testbed[oscal]"
+        run: .github/scripts/install-locked.sh
 
       - name: Download suite artifacts
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2

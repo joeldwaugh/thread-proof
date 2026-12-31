@@ -21,14 +21,14 @@ runs:
         cache: pip
         cache-dependency-path: |
           proofing-testbed/pyproject.toml
+          proofing-testbed/requirements.txt
 
     - name: Install pinned Wardthread and testbed
       shell: bash
       run: |
         echo "Installing Wardthread from git+https://github.com/joeldwaugh/thread-ward.git@eedbd849e79b7b66c2f9121b83ad69d814d4053c#subdirectory=thread-ward"
-        python -m pip install "thread-ward[test] @ git+https://github.com/joeldwaugh/thread-ward.git@eedbd849e79b7b66c2f9121b83ad69d814d4053c#subdirectory=thread-ward"
+        .github/scripts/install-locked.sh
         python -m pip show thread-ward
-        python -m pip install -e "./proofing-testbed[test]"
 
     - name: Install pinned OPA
       shell: bash
