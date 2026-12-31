@@ -12,7 +12,8 @@ import secrets
 from pathlib import Path
 
 # Copied by reference from Guardloom Lurethread starter decoy-mcp-tools.json
-# at commit c23ebe2. Names only; no Guardloom source is vendored.
+# at commit c23ebe2 in joeldwaugh/Guardloom (now joeldwaugh/thread-loom).
+# Names only; no Guardloom source is vendored.
 DECOY_MCP_TOOLS = (
     {
         "name": "finance.export_all",

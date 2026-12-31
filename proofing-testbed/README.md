@@ -149,7 +149,7 @@ SC2 provenance signatures on admission records are verified when a `provenance_s
 
 ### Graph adapters
 
-`GraphAdapter` is the seam. `InMemoryGraph` reads the fixture format. `CyberKnowledgeGraphAdapter` reads a [Cyber-Knowledge-Graph](https://github.com/joeldwaugh/Cyber-Knowledge-Graph) `atlas-jsonl/1` export or one of its synthetic example files, read-only. The mapping from its criticality values to consequence classes is a starter default. At commit `c6dd78d` that repository pins MITRE ATLAS v2026.10, while this testbed's fixture uses v2026.12.
+`GraphAdapter` is the seam. `InMemoryGraph` reads the fixture format. `CyberKnowledgeGraphAdapter` reads a [Cyber-Knowledge-Graph](https://github.com/joeldwaugh/thread-chart) `atlas-jsonl/1` export or one of its synthetic example files, read-only. The mapping from its criticality values to consequence classes is a starter default. At commit `c6dd78d` that repository pins MITRE ATLAS v2026.10, while this testbed's fixture uses v2026.12.
 
 ### Corpora
 
